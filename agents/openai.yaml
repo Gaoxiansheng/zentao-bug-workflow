@@ -1,0 +1,4 @@
+interface:
+  display_name: "禅道 Bug 工作流"
+  short_description: "分析禅道 Bug，按环境查证据，确认后落代码、提 MR 并回写"
+  default_prompt: "Use $zentao-bug-workflow to 分析一个禅道 bug，先拉取证据和环境信息，默认不创建 md，输出方案并等待落代码确认后再修复、提 MR 和回写禅道。"

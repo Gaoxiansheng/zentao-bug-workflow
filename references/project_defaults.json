@@ -1,0 +1,260 @@
+{
+  "zentao": {
+    "base_url": "https://your-zentao.example.com/zentao/",
+    "expand_relative_image_urls": true,
+    "default_assigned_to": "",
+    "resolve": {
+      "agent_terminal_status": "resolved",
+      "close_by_tester_only": true,
+      "close_requires_tester_role": true,
+      "required_comment_sections": [
+        "分析过程",
+        "产生原因",
+        "解决方案",
+        "影响范围",
+        "数据修复",
+        "防治措施",
+        "MR"
+      ],
+      "required_blank_line_before_sections": true,
+      "required_comment_sections_inline": true,
+      "required_comment_sections_non_empty": true,
+      "data_fix_assessment_note": "请评估此问题影响的相关数据，是否需要执行修复（可找架构评估）。",
+      "selection_hints": [
+        "当前无法稳定复现时使用 notrepro；如果经需求和测试确认当前实现符合预期、属于业务理解问题或多次解释后仍反馈，优先使用 misinformationsys，不要与 notrepro 混用。",
+        "relatedbugissue 仅用于 BUG 逃逸，即修复某个 BUG 或迭代变更后诱发的新问题，不作为通用后端业务缺陷的兜底分类。",
+        "relatedmodulechanges 仅用于二方接口提供方业务变更，或二方接口规范、场景疏漏导致的问题。",
+        "specialscenariosnotcoveredbug 用于需求未变化前提下的特殊场景未覆盖；如果涉及产品新增场景或设计延伸，不要直接归到这个分类。",
+        "stroybug 仅用于产品介入后确认的轻量优化，且本次已经解决并安排上线；如果只是转需求或另开长期跟进，改用 willnotfix 并备注需求编号或内部 BUG 编号。",
+        "willnotfix 除已有需求跟进外，也可用于疑难问题、架构变更或需较长时间处理而转内部 BUG 跟进的场景，但必须备注对应编号。",
+        "misinformationsys 用于误报、理解偏差、业务理解不够等非代码缺陷场景；如果是“无法稳定复现”而不是“理解问题”，应使用 notrepro。",
+        "数据修复类必须细分为 historydata、repairunrigorous、unknowncause、datafixcustomer，并在备注中写明影响范围、时间区间、是否单客户、是否已彻底解决。",
+        "oldcodelogicerror 仅用于非核心业务模块；核心模块问题优先结合 specialscenariosnotcoveredbug、relatedbugissue、frameworkorcommonservices 等分类判断。",
+        "如果现有枚举都不能准确概括，或需架构、高程继续分析，使用 indeterminable，并在备注中写清待跟进项。"
+      ],
+      "deprecated_labels": {
+        "误报-可自行提需求优化": "已废弃。符合预期或理解问题时优先使用 misinformationsys；如果已有明确需求跟进，则使用 willnotfix 并备注需求编号。",
+        "数据修复（客户）": "已废弃，走钉钉技术支持流程；不要在当前研发解决方案里继续使用该口径。",
+        "设计未覆盖": "已废弃。根据场景改用 stroybug 或 willnotfix，不再单独使用该口径。",
+        "代码逻辑-特殊场景未覆盖（需求）": "已废弃。涉及需求新增、设计延伸时按产品侧口径处理，不再归入研发特殊场景未覆盖。",
+        "不需要解决": "已废弃。需要明确落到 misinformationsys、willnotfix 或其他真实原因分类。"
+      },
+      "forbidden_resolution_values": [
+        "fixed"
+      ],
+      "resolution_options": {
+        "duplicate": "重复Bug",
+        "notrepro": "无法重现",
+        "willnotfix": "已有需求跟进",
+        "processnotfollowed": "流程未遵守",
+        "relatedbugissue": "代码逻辑-BUG逃逸",
+        "relatedmodulechanges": "代码逻辑-二方接口相关",
+        "specialscenariosnotcoveredbug": "代码逻辑-特殊场景未覆盖",
+        "frameworkorcommonservices": "代码逻辑-框架、公共服务",
+        "oldcodelogicerror": "代码逻辑-非核心业务模块",
+        "frontassembly": "代码逻辑-前端组件",
+        "frontbug": "代码逻辑-前端业务逻辑",
+        "stroybug": "轻量需求",
+        "indeterminable": "不可判定",
+        "uimiss": "前端布局样式",
+        "assignmentproblemdev": "配置调整(研发)",
+        "performance": "性能问题",
+        "incompatibility": "兼容性问题",
+        "historydata": "数据修复-功能升级历史数据",
+        "repairunrigorous": "数据修复-修复不严谨",
+        "unknowncause": "数据修复-产生原因暂不明（需跟进）",
+        "misinformationsys": "误报-理解问题",
+        "datafixcustomer": "数据修复-单客户（已彻底解决）",
+        "deploymentproblem": "部署调整",
+        "assignmentproblem": "配置调整(运维)"
+      }
+    }
+  },
+  "worktree": {
+    "required_for_bug_fix": true,
+    "rule": "解决 bug 时必须新开 worktree 处理，不允许直接在主工作区或已有 bug 的 worktree 内混改。",
+    "path_pattern": "../<repo-name>-bug-<bugId>-<target>",
+    "branch_rule": "先从目标基线分支创建 fix 分支，再用该 fix 分支创建独立 worktree。",
+    "cleanup_after_resolved": true,
+    "cleanup_rule": "禅道确认回写 resolved 后，必须清理本次创建的本地 worktree 和本地修复分支；先删除 worktree，再删除本地 fix 分支。",
+    "cleanup_safety": [
+      "清理前必须确认 worktree 没有未提交变更。",
+      "删除本地分支前必须确认该分支提交已经通过 MR 合并到对应目标分支。",
+      "如果 git branch -d 拒绝删除，不要直接使用 -D，先确认合并状态。",
+      "不默认删除远端 source branch；除非用户明确要求，或 MR 创建/合并策略已自动删除远端源分支。",
+      "清理失败或存在不确定性时，必须把原因写入 BUG 文件的处理记录或待确认与人工介入。"
+    ],
+    "notes": [
+      "<repo-name> 使用当前项目仓库目录名，不要写死为某一个项目名。",
+      "每个 bug、每个目标分支都要有自己的独立 worktree。",
+      "如果同一 bug 需要 develop、beta、release 多个目标分支，必须分别创建各自 worktree，不得复用同一个目录。",
+      "只有在对应 worktree 内，才允许修改代码、运行测试、提交和推送。",
+      "bug 解决并确认回写后，要清理对应 worktree 和本地 fix 分支，避免后续 bug 误复用旧工作区。"
+    ]
+  },
+  "branch": {
+    "private_cloud_title_keyword": "私有云",
+    "private_cloud_rule": "如果 bug 标题包含“私有云”，不适用系统环境到 develop/beta/release 的默认分支矩阵；必须先询问用户要修改和提审的真实分支名，并基于用户指定分支创建修复分支和 worktree。",
+    "private_cloud_branch_rule": {
+      "must_ask_user_target_branch": true,
+      "branch_name_rule": "fix-<bugId>-<branch-slug>",
+      "worktree_path_pattern": "../<repo-name>-bug-<bugId>-<branch-slug>",
+      "branch_slug_rule": "把用户指定分支名中的 / 等非字母数字字符替换为 -。",
+      "mr_target_rule": "MR 目标分支就是用户指定的真实分支名；不要再按系统环境创建 develop/beta/release 多个 MR。"
+    },
+    "by_system_environment": {
+      "QA2": "develop",
+      "uatregion": "beta",
+      "uatstable": "release",
+      "huawei": "release",
+      "PROD": "release"
+    },
+    "mr_targets_by_system_environment": {
+      "QA2": [
+        "develop"
+      ],
+      "uatregion": [
+        "develop",
+        "beta"
+      ],
+      "uatstable": [
+        "develop",
+        "beta",
+        "release"
+      ],
+      "huawei": [
+        "develop",
+        "beta",
+        "release"
+      ],
+      "PROD": [
+        "develop",
+        "beta",
+        "release"
+      ]
+    }
+  },
+  "mr": {
+    "resolve_requires_reviewed": true,
+    "resolve_requires_merged": true,
+    "description_sections": [
+      "背景",
+      "需求对照",
+      "根因",
+      "修改内容",
+      "验证",
+      "影响范围",
+      "风险与回归建议"
+    ]
+  },
+  "validation": {
+    "default_run_local_compile_or_tests": false,
+    "rule": "Bug 修复完成后，默认不做本地编译和测试，直接提交、推送并创建 MR；MR 流水线负责后续编译校验。",
+    "run_only_when": "只有用户明确要求编译、测试、自测、回归或执行指定验证命令时，才进行本地验证。",
+    "record_when_skipped": "未执行本地编译/测试，按团队规则直接提 MR，交由 MR 流水线继续验证。",
+    "record_when_executed": "如果用户明确要求本地验证，必须记录执行命令、结果和失败信息。"
+  },
+  "repair_execution_gate": {
+    "required": true,
+    "command_format": "修复",
+    "accepted_commands": [
+      "修复",
+      "执行修复",
+      "修复 <bugId>",
+      "执行修复 <bugId>"
+    ],
+    "initial_bug_fix_request_scope": "用户最初要求“修 bug / 处理 bug / 解决 bug”只代表进入 bug 分析与解决流程，不代表授权开始代码修改。",
+    "rule": "获取到足够信息并形成可执行方案后，必须先向用户总结原因和修改方案；单 bug 场景收到 修复 或 执行修复 即可进入执行阶段，多 bug 或上下文不明确时必须收到带 bugId 的 修复 <bugId> 或 执行修复 <bugId>；执行确认命令不需要也不接受 / 前缀。",
+    "required_summary_sections": [
+      "原因总结",
+      "修改方案",
+      "影响范围",
+      "数据修复评估",
+      "验证计划",
+      "风险与回归点"
+    ],
+    "non_authorizing_replies": [
+      "继续",
+      "可以",
+      "同意"
+    ],
+    "allowed_before_command": [
+      "继续读取证据和需求文档",
+      "回答用户问题",
+      "根据用户反馈修订方案",
+      "更新 BUG 文件中的分析记录和方案记录"
+    ],
+    "forbidden_before_command": [
+      "修改业务代码",
+      "提交代码",
+      "推送分支",
+      "创建 MR",
+      "回写禅道解决状态"
+    ],
+    "single_bug_rule": "单个 bug 方案待确认时，修复 或 执行修复 即可执行，不强制带 bugId。",
+    "multi_bug_rule": "多 bug 并行、存在多个待确认方案、或上下文无法唯一确定 bug 时，每个 bug 必须分别收到带 bugId 的执行确认命令，例如 修复 <bugId>。",
+    "mismatch_rule": "如果命令里的 bugId 与当前方案不一致，不能执行修复，必须要求用户确认正确 bug。",
+    "strict_confirmed_plan_required": true,
+    "strict_confirmed_plan_rule": "用户确认修复后，必须严格按照已经确认的修复方案执行；不允许在实现阶段自行扩大范围、改换方案或增加未确认的处理逻辑。",
+    "branch_difference_rule": "如果执行中发现目标分支的代码结构、业务逻辑、依赖版本、数据流或已有修复状态与已确认方案前提不一致，必须停止该分支修复，记录差异和建议调整方案，并等待用户重新确认。"
+  },
+  "reply": {
+    "return_bug_link_after_resolved": true,
+    "bug_url_pattern": "https://your-zentao.example.com/zentao/bug-view-<bugId>.html",
+    "rule": "Bug 处理完成后，除了返回 MR 链接，还必须返回对应禅道 bug 链接，便于用户直接回看。",
+    "example": "https://your-zentao.example.com/zentao/bug-view-123456.html"
+  },
+  "commit": {
+    "message_prefix_format": "fix-[bugId]",
+    "message_rule": "必须以 fix-[bugId] 开头，后接本次修改内容摘要"
+  },
+  "parallel": {
+    "default_mainline_reasoning_effort": "xhigh",
+    "default_sub_agent_reasoning_effort": "high"
+  },
+  "analysis": {
+    "process": [
+      "先读完整 bug 描述、重现步骤、图片和关联信息，不要只看标题。",
+      "先对照需求文档、原型、故事卡或关联需求，需求口径优先于 bug 单结论。",
+      "先判定 bug 是否真实存在：当前环境能否复现、当前行为是否符合预期、截图和描述是否与当前代码一致。",
+      "如果问题不存在或当前无法稳定复现，先记录证据，并按“无法重现(notrepro)”处理；只有确认问题存在，再判断问题发生在 Controller、Service、Repository、SQL、异步任务还是外部依赖。",
+      "如果需求缺失、需求冲突、或无法证明代码一定有问题，停止自动修改，记录到待确认与人工介入并等待人工确认。",
+      "获取到足够信息后，把根因、修复方案、影响范围、数据修复评估、验证计划和风险回归点写入本地 BUG 文件，并先向用户总结方案。",
+      "用户最初要求修 bug 只代表进入分析与解决流程；单 bug 场景收到 修复 或 执行修复 后，才允许进入执行阶段；多 bug 或上下文不明确时必须带 bugId。",
+      "如果 bug 标题包含“私有云”，必须先询问用户要修改和提审的真实分支名，不按系统环境创建 develop/beta/release 修复分支。",
+      "收到执行确认命令后，必须严格按照用户已确认的修复方案执行；如果发现目标分支差异导致方案前提不一致，停止修复并重新让用户确认。",
+      "在提交 MR 和回写禅道前，补充数据修复评估：评估受影响数据是否需要修复；如需架构参与，在本地 BUG 文件和禅道备注中记录结论。",
+      "修复后默认不做本地编译和测试，直接补验证记录中的跳过说明，再提交、推送、创建 MR，最后回写禅道；只有用户明确要求时才执行本地验证。",
+      "禅道确认回写 resolved 后，清理本次创建的本地 worktree 和本地修复分支。",
+      "完成后回复用户时，除 MR 链接外，还必须附上对应禅道 bug 链接。"
+    ],
+    "cautions": [
+      "不要直接相信 bug 单标题或描述，需求文档才是第一准则。",
+      "如果禅道 bug 带图片，必须实际打开图片查看内容，把图片作为一手证据；不能只看标题、文字描述或图片 URL 就下结论。",
+      "不要因为禅道里被提成 bug，就默认问题一定存在；先判断是否真实复现。",
+      "如果不能判定代码一定有问题，不能直接修改，必须人工确认。",
+      "不要把猜测当成结论；不确定时必须记录到待确认与人工介入区块。",
+      "不要把用户最初要求修 bug 当作代码修改授权；修复执行授权只认 修复、执行修复、修复 <bugId>、执行修复 <bugId>；带 / 的旧写法兼容。",
+      "不要在未收到符合上下文的执行确认命令前修改业务代码、提交、推送、创建 MR 或回写禅道。",
+      "不要把标题包含“私有云”的 bug 按 develop/beta/release 默认矩阵处理；必须使用用户指定分支。",
+      "不要在执行阶段自行改变已确认的修复方案；遇到分支差异或方案前提变化时必须停下来重新确认。",
+      "不要跨 bug 混用分支；每个 bug 都必须独立分支。",
+      "解决 bug 时必须新开独立 worktree，不要直接在主工作区或其他 bug 的 worktree 内改代码。",
+      "不要默认在本地跑编译或测试；除非用户明确要求，否则修复后直接提 MR，由 MR 流水线继续验证。",
+      "不要在禅道里先点解决再补本地记录；必须先落文件。",
+      "不要在 MR 仅创建未合并时就修改禅道状态；必须等 review 完并合并后再 resolve。",
+      "不要在禅道未确认 resolved 或 MR 未确认合并前删除本地 worktree 和 fix 分支。",
+      "不要直接关闭 bug；当前流程只允许回写 resolved，closed 必须由测试/验证角色在回归通过后执行。",
+      "分析 bug 时要关注图片、系统环境、影响范围和回归范围。"
+    ]
+  },
+  "uncertainty": {
+    "section_title": "待确认与人工介入",
+    "default_status": "无阻塞",
+    "pending_status": "待人工介入",
+    "default_items": [
+      "待确认事项：无",
+      "人工介入说明：如分析或修复存在不确定性，在此记录原因、影响和需要的支持。"
+    ]
+  }
+}
