@@ -10,12 +10,13 @@
 
 传统的「AI 帮你修 bug」往往只停在"读一下 bug 描述、给个改法"。这个 Skill 做的是**完整闭环**：
 
-```text
-禅道 Bug  ──►  拉取证据  ──►  分析 + 方案确认  ──►  独立 worktree 修复
-    ▲                                                      │
-    │                                                      ▼
-  回写 resolved  ◄──  MR 合并  ◄──  创建 MR  ◄──  提交 / 推送
-```
+<div align="center">
+
+![ZenTao Bug Workflow 完整闭环流程](docs/images/workflow-hero.svg)
+
+</div>
+
+从禅道拉单、取证、方案门禁，到独立 worktree 修复、提交、创建 MR、回写禅道——八个环节首尾相连，形成一个可持续运转的自动化闭环。
 
 它不是一段提示词，而是 **规则文档（`SKILL.md` + 3 份 references）+ 4 个开箱即用的 Python CLI**。AI 按规则走流程，脚本负责和禅道 / GitLab 打交道。
 
